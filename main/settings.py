@@ -20,11 +20,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-(7ftj@w5b1xgxdx15tgpaj6_otaa3403lty9-g_5vn%2)@eagz'
+SECRET_KEY = ''
 
 
-RAZORPAY_KEY_ID = "rzp_test_ToXS4VHopGNN9i"
-RAZORPAY_KEY_SECRET = "bnuzkuR0AAq8czNLxAMR2vwr"
+RAZORPAY_KEY_ID = ""
+RAZORPAY_KEY_SECRET = ""
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
