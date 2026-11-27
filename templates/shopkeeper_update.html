@@ -1,0 +1,143 @@
+{% extends "shopkeeper navbar.html" %}
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/shopkeeper_update.css' %}">
+{% endblock %}
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<title>Update Product</title>
+
+
+{% block content %}
+
+<div class="container">
+    <div class="update-container">
+
+        <h2 class="title">
+            <i class="bi bi-pencil-square"></i>
+            Update Product
+        </h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- Product Name -->
+            <div class="mb-4">
+                <label class="form-label">Product Name</label>
+                <input type="text" class="form-control" name="products_name" value="{{ products.products_name }}">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" rows="4" name="products_desc">{{ products.products_desc }}</textarea>
+            </div>
+
+            <!-- Price and Category -->
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+                    <label class="form-label">Price</label>
+                    <input type="text" class="form-control" name="products_price" value="{{ products.products_price }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-control" name="category" value="{{ products.category }}">
+                </div>
+
+            </div>
+
+            <!-- Images -->
+
+            <div class="mb-4">
+
+                <!-- Front Image -->
+                <label class="form-label">Current Front Image</label><br>
+
+                {% if products.products_image %}
+                <img src="{{ products.products_image.url }}" class="image-preview">
+                {% else %}
+                <p>No front image uploaded</p>
+                {% endif %}
+
+                <input type="file" class="form-control mt-2" name="products_image">
+
+
+                <!-- Back Image -->
+                <label class="form-label mt-3">Current Back Image</label><br>
+
+                {% if products.back_image %}
+                <img src="{{ products.back_image.url }}" class="image-preview">
+                {% else %}
+                <p>No back image uploaded</p>
+                {% endif %}
+
+                <input type="file" class="form-control mt-2" name="back_image">
+
+
+                <!-- Side Image -->
+                <label class="form-label mt-3">Current Side Image</label><br>
+
+                {% if products.side_image %}
+                <img src="{{ products.side_image.url }}" class="image-preview">
+                {% else %}
+                <p>No side image uploaded</p>
+                {% endif %}
+
+                <input type="file" class="form-control mt-2" name="side_image">
+
+
+                <!-- Zoom Image -->
+                <label class="form-label mt-3">Current Zoom Image</label><br>
+
+                {% if products.zoom_image %}
+                <img src="{{ products.zoom_image.url }}" class="image-preview">
+                {% else %}
+                <p>No zoom image uploaded</p>
+                {% endif %}
+
+                <input type="file" class="form-control mt-2" name="zoom_image">
+
+            </div>
+            <div class="mb-5">
+
+                <label class="form-label d-block">
+                    Select Available Sizes
+                </label>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    {% for i in size %}
+
+                    <input type="checkbox" class="btn-check" name="size" value="{{ i.id }}" id="size{{ i.id }}" >
+                    {% if i in products.size.all %}
+                        checked
+                    {% endif %}
+
+                    <label class="btn btn-outline-warning" for="size{{ i.id }}">
+                        {{ i.size_name }}
+                    </label>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+            <!-- Submit -->
+            <button type="submit" class="update-btn">
+                <i class="bi bi-check-circle"></i>
+                Update Product
+            </button>
+    
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

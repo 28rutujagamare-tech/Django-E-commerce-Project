@@ -1,0 +1,126 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Info</title>
+    <link rel="stylesheet" href="{% static 'css/imges.css' %}">
+</head>
+<body>
+
+<form id="productForm" method="POST" action="{% url 'product_detail' product.products_id %}">
+
+      
+    {% csrf_token %}
+
+  <div class="container mt-5">
+        <div class="row mb-4 align-items-center border p-3">
+
+            <!-- LEFT: Images -->
+            <div class="collage">
+                <img src="{{ product.products_image.url }}" class="tall">
+
+                {% if product.back_image %}
+                    <img src="{{ product.back_image.url }}" class="tall">
+                {% endif %}
+
+                {% if product.side_image %}
+                    <img src="{{ product.side_image.url }}" class="tall">
+                {% endif %}
+
+                {% if product.zoom_image %}
+                    <img src="{{ product.zoom_image.url }}" class="tall">
+                {% endif %}
+            </div>
+
+            <!-- RIGHT: Product Details -->
+            <div class="col-md-8">
+
+                <h5>{{ product.products_name }}</h5>
+
+                <p>{{ product.products_desc }}</p>
+
+                <p><b>Price: ₹{{ product.products_price }}</b></p>
+
+                <!-- Quantity -->  
+              <div class="btn btn-outline-warning">
+
+    <button type="button" onclick="decrement(0)">-</button>
+
+</div>
+
+                <div class="btn btn-outline-warning">
+                    <p>Quantity: <span id="count1">0</span></p>
+                </div>
+
+                <div class="btn btn-outline-warning">
+
+                    <button type="button" onclick="increment(0)">+</button>
+
+                </div>
+
+                <!-- Hidden input to send quantity to Django -->
+                <input type="hidden" name="counters" id="counters" value="0">
+
+                <br><br>
+
+                <!-- Size Selection -->
+                <div class="btn-group">
+
+                    {% for s in product.size.all %}
+
+                        <input type="radio" class="btn-check" name="size"
+                            id="size{{ s.id }}"
+                            value="{{ s.id }}"
+                            required
+                        >
+
+                        <label class="btn btn-outline-warning" for="size{{ s.id }}">
+                            {{ s.size_name }}
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+                <br><br>
+
+    <button type="submit" class="btn btn-outline-warning" formaction="{% url 'add_to_cart' product.products_id %}">
+        Add to Cart
+    </button>
+
+    <button type="submit" class="btn btn-outline-warning"
+            formaction="{% url 'buy' product.products_id %}">
+        Buy Now
+    </button>
+
+</form>
+</body>
+<script>
+
+let counters = [0];
+
+function increment(index) {
+    counters[index]++;
+
+    document.getElementById(`count${index + 1}`).textContent =
+        counters[index];
+
+    document.getElementById("counters").value = counters[index];
+}
+
+function decrement(index) {
+    if (counters[index] > 0) {
+        counters[index]--;
+
+        document.getElementById(`count${index + 1}`).textContent =
+            counters[index];
+
+        document.getElementById("counters").value = counters[index];
+    }
+}
+
+</script>
+
+{% endblock %}

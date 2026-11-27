@@ -1,0 +1,269 @@
+/* ==========================
+   NAVBAR
+========================== */
+
+.fashion-navbar {
+    background: rgb(255, 143, 23) !important;
+    padding: 14px 0;
+    box-shadow: 0 3px 18px rgba(60, 35, 20, 0.08);
+    position: relative;
+    z-index: 1000;
+}
+
+/* Brand */
+.fashion-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: rgb(250, 243, 242) !important;;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #ef8b45;
+    color: white;
+    font-size: 22px;
+    letter-spacing: 0;
+}
+
+.brand-dot {
+    color: #ef8b45;
+    margin-left: -7px;
+}
+
+/* Main links */
+.fashion-navbar .main-menu {
+    gap: 18px;
+}
+
+.fashion-navbar .nav-link {
+    color: #40332d;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 13px;
+    transition: color 0.25s ease;
+}
+
+.fashion-navbar .nav-link:hover,
+.fashion-navbar .nav-link:focus {
+    color: #e8782e;
+}
+
+/* Category dropdown */
+.category-menu {
+    border: 1px solid #f2e3d7;
+    border-radius: 13px;
+    padding: 8px;
+    min-width: 185px;
+    margin-top: 10px !important;
+    box-shadow: 0 12px 30px rgba(45, 30, 20, 0.12);
+}
+
+.category-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    color: #40332d;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.category-menu .dropdown-item:hover,
+.category-menu .dropdown-item:focus {
+    background: #fff0e4;
+    color: #d96c26;
+    padding-left: 18px;
+}
+
+.category-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #fff0e4;
+    color: #d96c26;
+    font-size: 17px;
+}
+
+/* Right-side actions */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+}
+
+/* Search bar */
+.search-form {
+    display: flex;
+    align-items: center;
+    width: 255px;
+    height: 43px;
+    background: #f5f0eb;
+    border: 1px solid transparent;
+    border-radius: 25px;
+    padding: 0 6px 0 15px;
+    transition: all 0.25s ease;
+}
+
+.search-form:focus-within {
+    background: #fff;
+    border-color: #ef8b45;
+    box-shadow: 0 0 0 3px rgba(239, 139, 69, 0.12);
+}
+
+.search-form input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #29211e;
+    font-size: 13px;
+}
+
+.search-form input::placeholder {
+    color: #91847b;
+}
+
+.search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    border: none;
+    border-radius: 50%;
+    background: #ef8b45;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search-form button:hover {
+    background: #d96c26;
+}
+
+/* Account and cart */
+.action-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 48px;
+    color: #40332d;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.action-link img {
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.action-link:hover {
+    color: #e8782e;
+}
+
+.action-link:hover img {
+    transform: translateY(-2px);
+}
+
+/* Mobile layout */
+@media (max-width: 991.98px) {
+    .fashion-navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .fashion-navbar .main-menu {
+        gap: 3px;
+    }
+
+    .fashion-navbar .nav-link {
+        padding: 10px 8px;
+    }
+
+    .category-menu {
+        margin-top: 3px !important;
+    }
+
+    .navbar-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 15px;
+        padding: 12px 5px 5px;
+    }
+
+    .search-form {
+        width: 100%;
+        flex: 1 1 100%;
+        order: -1;
+    }
+}
+
+@media (max-width: 400px) {
+    .fashion-navbar .navbar-brand {
+        font-size: 21px;
+    }
+
+    .brand-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .navbar-actions {
+        gap: 12px;
+    }
+}
+
+
+/* ==========================
+   EXISTING PRODUCT CARDS
+========================== */
+
+.card-container {
+    column-count: 3;
+    column-gap: 15px;
+}
+
+.card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #eeeeee;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}

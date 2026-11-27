@@ -1,0 +1,37 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/imges.css' %}">
+<div class="container mt-5">
+    <div class="row g-4"> 
+   {% if Product_obj %}
+    {% for i in Product_obj %}
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="image-container">
+                        <img src="{{ i.products_image.url }}" alt="Product">
+                    </div>
+
+                    <h5>{{ i.products_name }}</h5>
+                    <p><b>Price: ₹{{ i.products_price }}</b></p>
+                </div>
+
+                <a href="{% url 'buy' i.products_id %}"
+                   class="btn btn-outline-warning">
+                    Buy Now
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+
+{% else %}
+    {% for message in messages %}
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+    </div>
+</div>
+{% endblock %}

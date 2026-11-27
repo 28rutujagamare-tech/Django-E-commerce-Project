@@ -1,0 +1,140 @@
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/add_product.css' %}">
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+>
+    <div class="form-container">
+        <button type="submit" class="submit-btn">
+
+         <a href="{% url 'shopkeeper_dashboard' shopkeeper.shopkeeper_id %}"
+   class="submit-btn">
+    Home
+</a>
+</button>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-container">
+                <h2 class="form-title">Add New Product</h2>
+
+            <!-- Product Name -->
+            <div class="mb-4">
+                <label for="products_name" class="form-label">Product Name</label>
+                <input type="text" class="form-control" name="products_name" id="products_name"
+                    placeholder="Enter product name">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label for="products_desc" class="form-label">Product Description</label>
+                <textarea class="form-control" id="products_desc" name="products_desc" rows="4"
+                    placeholder="Write product details here..."></textarea>
+            </div>
+
+            <!-- Images -->
+            <div class="section-title">Upload Product Images</div>
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-md-6">
+                    <div class="image-box">
+                        <i class="bi bi-cloud-arrow-up upload-icon"></i>
+                        <label for="products_image" class="form-label d-block mt-2">
+                            Front Image
+                        </label>
+
+                        <!-- <label for="products_image" class="form-label">Front Image</label> -->
+                        <input type="file" class="form-control" id="products_image" name="products_image">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="image-box">
+                        <i class="bi bi-cloud-arrow-up upload-icon"></i>
+                        <label for="products_image" class="form-label d-block mt-2">
+                            Back image
+                        </label> <input type="file" class="form-control" id="back_image" name="back_image">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="image-box">
+                        <i class="bi bi-cloud-arrow-up upload-icon"></i>
+                        <label for="products_image" class="form-label d-block mt-2">
+                            Side image
+                        </label>
+                        <input type="file" class="form-control" id="side_image" name="side_image">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="image-box">
+                        <i class="bi bi-cloud-arrow-up upload-icon"></i>
+                        <label for="products_image" class="form-label d-block mt-2">
+                            Zoom Image
+                        </label> <input type="file" class="form-control" id="zoom_image" name="zoom_image">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Price and Category -->
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+                    <label for="products_price" class="form-label">Price</label>
+                    <input type="number" class="form-control" id="products_price" name="products_price" placeholder="2000" step="0.01" min="0">          
+                </div>
+
+                <div class="col-md-6">
+                    <label for="category" class="form-label">Category</label>
+                    <input type="text" class="form-control" id="category" name="category"
+                        placeholder="Male / Female / Kid">
+                </div>
+
+            </div>
+
+            <!-- Size -->
+<div class="mb-4">
+    <label class="form-label d-block mb-2">
+        Select Available Sizes
+    </label>
+
+    <div class="d-flex flex-wrap gap-2">
+
+        {% for i in size %}
+
+        <input
+            type="checkbox"
+            class="btn-check"
+            name="size"
+            value="{{ i.id }}"
+            id="size{{ i.id }}"
+        >
+
+        <label class="btn btn-outline-warning size-option"
+               for="size{{ i.id }}">
+            {{ i }}
+        </label>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+            <!-- Submit -->
+<button type="submit" class="submit-btn">
+    Add Product
+</button>
+
+        </form>
+        
+       
+    </div>
+
+       
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

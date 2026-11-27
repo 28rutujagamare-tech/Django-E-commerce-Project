@@ -1,0 +1,141 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block content %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Product</title>
+    <link rel="stylesheet" href="{% static 'css/imges.css' %}">
+</head>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+
+                <h3 class="text-center mb-4">🛍️ Checkout</h3>
+
+                <div class="text-center">
+                    <img src="{{ product.products_image.url }}"
+                         class="img-fluid rounded mb-3"
+                         style="max-height:250px;">
+                </div>
+
+                <h4 class="text-center">{{ product.products_name }}</h4>
+
+                <p class="text-center text-muted">
+                    {{ product.products_desc }}
+                </p>
+
+                <hr>
+                <div class="d-flex justify-content-between mt-2">
+                    <span>Selected Size</span>
+                    <strong>{{ size.size_name }}</strong>
+                    <span>Selected Quantity</span>
+                    <strong>{{ quantity }}</strong>                    
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <span>MRP</span>
+                    <strong>₹{{ product.products_price }}</strong>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <span>GST </span>
+                    <strong>₹{{ gst_amt }}</strong>
+                </div>  
+                
+                <div class="d-flex justify-content-between">
+                    <span>Delivery Charges </span>
+                    <strong>₹{{ delivery_charges }}</strong>
+                </div>
+
+                  <div class="d-flex justify-content-between">
+                    <span>Total amount </span>
+                    <strong>₹{{ total }}</strong>
+                </div>
+
+            
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="#" class="btn btn-warning">
+                        Cash on Delivery
+                    </a>
+
+                   <hr>
+
+   <button type="button" id="pay-button" class="btn btn-primary">
+    Pay Online ₹{{ total }}
+</button>
+
+<form id="payment-form"
+      action="{% url 'payment_success' %}"
+      method="POST"
+      style="display: none;">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="order_id"
+           value="{{ order.id }}">
+
+    <input type="hidden" name="razorpay_payment_id"
+           id="razorpay_payment_id">
+
+    <input type="hidden" name="razorpay_order_id"
+           id="razorpay_order_id">
+
+    <input type="hidden" name="razorpay_signature"
+           id="razorpay_signature">
+</form>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    const options = {
+        key: "{{ razorpay_key }}",
+        amount: "{{ amount_in_paise }}",
+        currency: "INR",
+        name: "My E-Commerce",
+        description: "Purchase {{ product.products_name|escapejs }}",
+        order_id: "{{ razorpay_order_id }}",
+
+        handler: function (response) {
+            document.getElementById("razorpay_payment_id").value =
+                response.razorpay_payment_id;
+
+            document.getElementById("razorpay_order_id").value =
+                response.razorpay_order_id;
+
+            document.getElementById("razorpay_signature").value =
+                response.razorpay_signature;
+
+            document.getElementById("payment-form").submit();
+        },
+
+        theme: {
+            color: "#3399cc"
+        }
+    };
+
+    const razorpayCheckout = new Razorpay(options);
+
+    document.getElementById("pay-button").onclick = function (event) {
+        razorpayCheckout.open();
+    };
+</script>
+    </form>
+</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

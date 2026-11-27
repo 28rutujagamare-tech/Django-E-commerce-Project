@@ -1,0 +1,65 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block content %}
+
+{% for p in product %}
+<body>
+<div class="container mt-5">
+
+    <div class="row mb-4 align-items-center border p-3">
+        <div class="collage">
+            <img src="{{ p.products_image.url }}" class="tall" alt="...">
+
+        <!-- RIGHT: Product Details -->
+        <div class="col-md-8">
+            <h5>{{ p.products_name }}</h5>
+            <p>{{ p.products_desc }}</p>
+            <p><b>Price: ₹{{ p.products_price }}</b></p>
+
+            <form method="POST" action="{% url 'add_to_cart' p.products_id %}">
+                {% csrf_token %}
+
+                <div class="btn-group" role="group" aria-label="Size Selection">
+                    {% for s in product.size.all %}
+                        <input
+                            type="radio"
+                            class="btn-check"
+                            name="size"
+                            id="size{{ s.id }}"
+                            value="{{ s.id }}"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <label class="btn btn-outline-warning" for="size{{ s.id }}">
+                            {{ s.size_name }}
+                        </label>
+                    {% endfor %}
+                </div>
+
+                <br><br>
+
+                <button type="submit" class="btn btn-outline-warning">
+                    Add to Cart
+                </button>
+                <button type="submit"
+                        formaction="{% url 'buy' p.products_id %}"
+                        class="btn btn-outline-warning">
+                    Buy Now
+                </button>
+    
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+
+
+    </div>
+{% empty %}
+    <p>No products found.</p>
+{% endfor %}
+{% endblock %}

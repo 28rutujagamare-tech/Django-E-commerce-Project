@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>Shopkeeper</title>
+
+    <link rel="stylesheet" href="{% static 'css/shopkeeper.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Shopkeeper</h2>
+
+    <a href="{% url 'shopkeeper_dashboard' shopkeeper.shopkeeper_id %}">🏠 Dashboard</a>
+    
+    <a href="{% url 'shopkeeper_product' shopkeeper.shopkeeper_id %}">
+        📦 Products
+    </a>
+    <a href="{% url 'shopkeeper_add' shopkeeper.shopkeeper_id %}">
+       ➕📦Add Products
+    </a>
+
+    <a href="{% url 'customer' %}">🚪 Logout</a>
+</div>
+
+<div class="main-content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

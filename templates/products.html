@@ -1,0 +1,24 @@
+{% extends "navbar.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row g-4"> <!-- g-4 adds spacing -->
+        {% for i in products_obj %}
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                {% if i.products_image %}
+                 <a href="{% url 'product_detail' i.products_id %}">
+                    <img src="{{ i.products_image.url }}" class="card-img-top">
+                </a>
+                {%endif%}
+                <div class="card-body">
+                    <h5 class="card-title">{{ i.products_name }}</h5>
+                    <p class="card-text">{{ i.products_desc }}</p>
+                    <p class="card-text"><b>Price: ₹{{ i.products_price }}</b></p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

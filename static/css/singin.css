@@ -1,0 +1,123 @@
+    body {
+background: linear-gradient(
+        135deg,
+        #fff3d6 0%,
+        #ffeabc 25%,
+        #f1c37d 60%,
+        #e8a95a 100%
+    );
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+
+}
+
+/* Background glow effects */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+}
+
+body::before {
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 152, 0, 0.4);
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 105, 180, 0.3);
+    bottom: -120px;
+    right: -120px;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.form-title {
+    text-align: center;
+    background: linear-gradient(135deg,#ff9800,#ff6f00);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #444;
+}
+
+.form-control {
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: #ff9800;
+    box-shadow: 0 0 10px rgba(255,152,0,0.3);
+}
+
+.gender-box {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.gender-box label {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(135deg,#ff9800,#ff6f00);
+    color: white;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,152,0,0.4);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.login-link a {
+    text-decoration: none;
+    color: #ff6f00;
+    font-weight: bold;
+}

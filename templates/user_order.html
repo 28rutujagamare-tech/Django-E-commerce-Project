@@ -1,0 +1,139 @@
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/user_order.css' %}">
+
+<div class="order-page">
+
+    <div class="page-header">
+        <div>
+            <h2>My Order Details</h2>
+            <p>View your orders and payment information.</p>
+        </div>
+
+        <a href="{% url 'product' %}" class="back-btn">
+            Continue Shopping
+        </a>
+    </div>
+
+    {% for order in order_objects %}
+
+        <div class="order-card">
+
+            <!-- Order Header -->
+            <div class="order-header">
+
+                <div>
+                    <span class="label">ORDER ID</span>
+                    <h3>#{{ order.id }}</h3>
+                </div>
+
+                <div>
+                    <span class="label">PAYMENT STATUS</span>
+
+                    <span class="status
+                        {% if order.payment_status == 'successful' %}
+                            success
+                        {% elif order.payment_status == 'failed' %}
+                            failed
+                        {% else %}
+                            pending
+                        {% endif %}">
+
+                        {{ order.payment_status|title }}
+
+                    </span>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Product Details -->
+            <div class="product-details">
+
+                <div class="product-image">
+
+                    {% if order.product.products_image %}
+
+                        <img src="{{ order.product.products_image.url }}"
+                             alt="{{ order.product.products_name }}">
+
+                    {% else %}
+
+                        <div class="no-image">No Image</div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>{{ order.product.products_name }}</h3>
+
+                    <p>Quantity: {{ order.quantity }}</p>
+
+                    <p class="price">
+                        ₹{{ order.total_price|floatformat:2 }}
+                    </p>
+
+                    <p>Customer: {{ order.user.username }}</p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Order Summary -->
+            <div class="summary-row total">
+
+                <span>Total Amount</span>
+
+                <span>
+                    ₹{{ order.total_price|floatformat:2 }}
+                </span>
+
+            </div>
+
+            <!-- Order Actions -->
+            <div class="order-actions">
+
+                {% if order.payment_status == 'successful' %}
+
+                    <a href="{% url 'download_invoice' order.id %}"
+                       class="invoice-btn">
+                        Download Invoice
+                    </a>
+
+                {% else %}
+
+                    <span class="invoice-note">
+                        Invoice available after successful payment.
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-orders">
+
+            <h3>No orders found</h3>
+
+            <p>You haven't placed any orders yet.</p>
+
+            <a href="{% url 'product' %}" class="back-btn">
+                Shop Now
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

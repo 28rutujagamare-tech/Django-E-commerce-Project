@@ -1,0 +1,94 @@
+{% extends "navbar.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="profile-page">
+
+    <div class="profile-container">
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+
+            <!-- Header -->
+            <div class="profile-header">
+
+                <h2>{{ user.first_name }}  {{ user.last_name }}</h2>
+                <p>Welcome to your account</p>
+
+                <span class="profile-badge">
+                    <span class="status-dot"></span>
+                    My Account
+                </span>
+
+            </div>
+
+            <!-- Profile Information -->
+            <div class="section-heading">
+                <h3>Personal Information</h3>
+                <p>Manage your personal details</p>
+            </div>
+
+            <div class="profile-details">
+
+                <div class="info-box">
+                    <div class="info-icon">👤</div>
+                    <div class="info-content">
+                        <span class="info-title">First Name</span>
+                        <span class="info-value">
+                            {{ user.first_name |default:"Not provided" }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">👤</div>
+                    <div class="info-content">
+                        <span class="info-title">Last Name</span>
+                        <span class="info-value">
+                            {{ user.last_name |default:"Not provided" }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-content">
+                        <span class="info-title">Email Address</span>
+                        <span class ="info-value">
+                            {{ user.email |default:"Not provided" }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <span class="info-title">Address</span>
+                        <span class="info-value">
+                            {{ user.customer_profile.address|default:"Not provided" }}
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+
+                <a href="{% url 'update_profile' user.id %}"
+                   class="btn-custom edit-btn">
+                    ✏️ Edit Profile
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

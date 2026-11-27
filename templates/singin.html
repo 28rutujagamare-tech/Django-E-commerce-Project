@@ -1,0 +1,69 @@
+{% load static %}
+{% block content %}
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="{% static 'css/singin.css' %}">
+
+    </head>
+
+<div class="signup-card">
+
+    <div class="form-title">
+        Create Account
+    </div>
+   
+            <form method="POST">
+                {% csrf_token %}
+                <!-- name -->
+                <div class="mb-3">
+                    <label for="Firstname" class="form-label">First name</label>
+                    <input type="text" class="form-control" id="Firstname" name="Firstname"
+                        aria-describedby="emailHelp" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="Lastname" class="form-label">Last name</label>
+                    <input type="text" class="form-control" id="Lastname" name="Lastname" aria-describedby="emailHelp">
+                </div>
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username"
+                        aria-describedby="emailHelp" required>
+                </div>
+
+                <!-- contect no -->
+                <div class="mb-3">
+                    <label for="contectNo" class="form-label">Contact number</label>
+                    <input type="number" class="form-control" id="contectNo" name="contectNo"
+                        aria-describedby="emailHelp"required>
+                </div>
+
+                <!-- address -->
+                <div class="mb-3">
+                    <label for="address" class="form-label">address</label>
+                    <input type="text" class="form-control" id="address" name="address" aria-describedby="emailHelp">
+                </div>
+
+               
+                <!-- Email -->
+
+                
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <input type="email" name="email" id="email" class="form-control">
+                </div>
+                <!-- passworld -->
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Password</label>
+                    <input type="password" name="password" id="password" class="form-control"required>
+                </div>
+                <!-- <div class="d-flex align-items-center p-2 rounded text-white" style="background-color: #5862a4;">    <hr class="flex-grow-1 border-white"> -->
+
+                <button type="submit" class="d-flex align-items-center p-2 rounded text-white"
+                    style="background-color: hsl(29, 94%, 65%);">Submit</button>
+            </form>
+            <p><b>Already have account?<a href="{% url 'login' %}">login</b></a></p>
+        </div>
+
+        {% endblock %}
