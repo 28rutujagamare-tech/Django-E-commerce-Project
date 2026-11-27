@@ -81,22 +81,17 @@ WSGI_APPLICATION = 'main.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
+
+DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'Ecommerce',
+        'HOST':'localhost',
+        'USER':'root',
+        'PASSWOED':'',
+        'PORT': '3306',
     }
 }
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'Ecommerce',
-#         'HOST':'localhost',
-#         'USER':'root',
-#         'PASSWOED':'root',
-#         'PORT': '3306',
-#     }
-# }
 
 
 # Password validation
